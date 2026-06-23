@@ -10,9 +10,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 public class UserController {
-  
-  @Autowired
-  private UserService userService;
+
+  // Spring 4.3以降、以下のような@Autowiredを省略し、
+  // コンストラクタ（１つの場合のみ）に、引数として渡すと自動的に@Autowired扱いになる。
+  // @Autowired
+  // private UserService userService;
+
+  private final UserService userService;
+
+  UserController(UserService userService) {
+    this.userService = userService;
+  }
 
   /**
    * メイン画面（登録フォームと一覧表示）
